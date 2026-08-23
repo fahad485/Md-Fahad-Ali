@@ -1,0 +1,5 @@
+{
+  "publications": { "visible": false, "order": 1, "navLabel": "Publications", "heading": "Publications", "eyebrow": "Selected Work", "emptyText": "Publications coming soon." },
+  "experience":   { "visible": false, "order": 2, "navLabel": "Experience",   "heading": "Experience",   "eyebrow": "Professional Path", "emptyText": "Experience details coming soon." },
+  "certificates": { "visible": false, "order": 3, "navLabel": "Certificates", "heading": "Certificates", "eyebrow": "Credentials", "emptyText": "Certificates coming soon." }
+}

@@ -1,0 +1,31 @@
+{
+  "preset": "noir",
+  "colors": {
+    "primary": "#0B0B0C",
+    "secondary": "#C9A227",
+    "accent": "#E9C46A",
+    "background": "#FAF8F3",
+    "surface": "#FFFFFF",
+    "text": "#1A1712",
+    "textSecondary": "#6B6558",
+    "darkBackground": "#0A0A0B",
+    "darkSurface": "#141311",
+    "darkAccent": "#D4AF37",
+    "darkText": "#F5EFD9"
+  },
+  "font": "Inter",
+  "headingWeight": "700",
+  "cardStyle": "soft",
+  "cardRadius": "16",
+  "effects": {
+    "botanicalLines": true,
+    "leafSilhouettes": false,
+    "scientificGrid": false,
+    "molecularDots": true,
+    "particles": false
+  },
+  "backgroundImage": "",
+  "backgroundOverlay": "#0A0A0B",
+  "backgroundOpacity": 0.1,
+  "backgroundPosition": "center"
+}

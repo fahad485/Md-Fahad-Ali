@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fahad Badsha Shamim — Plant Science Researcher</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="Fahad Badsha Shamim — MSc Plant Science student at the University of Bonn. Research interests in plant biology, physiology and biotechnology.">
+<meta property="og:title" content="Fahad Badsha Shamim — Plant Science Researcher">
+<meta property="og:description" content="MSc Plant Science student at the University of Bonn, Germany.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%8C%B1</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="container">
+    <a href="#home" class="nav-brand" id="navBrand">Fahad Badsha Shamim</a>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+      </button>
+      <a class="btn-cv" id="cvBtn" href="#" target="_blank" rel="noopener">CV</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#research">Research</a>
+  <a href="#skills">Skills</a>
+  <a href="#education">Education</a>
+</div>
+
+<!-- HOME -->
+<section class="hero" id="home">
+  <!-- Premium scientific background: realistic-depth DNA + subtle molecular chemistry. No leaf graphics. -->
+  <img class="scientific-bg hero-science" src="assets/images/scientific-hero-bg.svg" alt="" aria-hidden="true">
+
+  <div class="container">
+    <div class="hero-copy reveal">
+      <p class="eyebrow" id="heroLabel">PLANT SCIENCE • RESEARCH • BIOTECHNOLOGY</p>
+      <h1 id="heroName">Fahad Badsha Shamim</h1>
+      <p class="tagline" id="heroTitle">MSc Plant Science Student | Research-Oriented Plant Scientist</p>
+      <p class="desc" id="heroDesc">Exploring plant science and research for sustainable biological and agricultural solutions.</p>
+      <div class="hero-buttons" id="heroButtons">
+        <a href="#research" class="btn-primary" id="heroPrimaryBtn">View Research</a>
+        <a href="#" class="btn-secondary" id="heroSecondaryBtn" target="_blank" rel="noopener">Download CV</a>
+      </div>
+      <div class="hero-social" id="heroSocial"></div>
+    </div>
+    <div class="hero-portrait reveal">
+      <div class="portrait-glow"></div>
+      <div class="portrait-ring"></div>
+      <div class="portrait-frame">
+        <img id="heroImage" src="assets/images/profile-fahad.jpg" alt="Portrait of Fahad Badsha Shamim">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-portrait-wrap reveal">
+      <div class="about-portrait">
+        <img id="aboutImage" src="assets/images/profile-fahad.jpg" alt="Fahad Badsha Shamim">
+      </div>
+    </div>
+    <div class="about-body reveal">
+      <p class="eyebrow">Who I am</p>
+      <h2 class="section-heading" id="aboutHeading">About Me</h2>
+      <div class="section-rule"></div>
+      <p id="aboutBio">Loading…</p>
+      <div class="about-cards" id="aboutCards"></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="research" id="research">
+  <div class="container">
+    <div class="research-header reveal">
+      <div>
+        <p class="eyebrow">Selected work</p>
+        <h2 class="section-heading">Research Projects</h2>
+        <div class="section-rule"></div>
+      </div>
+    </div>
+    <div class="research-grid" id="researchGrid">
+      <!-- populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <svg class="botanical-line dna-2" viewBox="0 0 100 300" fill="none" stroke="var(--dark-accent)" stroke-width="1" opacity="0.28">
+    <path d="M15 8 C 50 34 15 60 50 86 C 85 112 50 138 85 164 C 110 184 90 204 100 220"/>
+    <path d="M85 8 C 50 34 85 60 50 86 C 15 112 50 138 15 164 C -10 184 10 204 0 220"/>
+    <path d="M18 18h64 M22 46h56 M26 74h48 M30 102h40 M34 130h32 M38 158h24"/>
+  </svg>
+    <div class="container">
+    <p class="eyebrow reveal">Capabilities</p>
+    <h2 class="section-heading reveal">Skills</h2>
+    <div class="section-rule reveal"></div>
+    <div class="skills-grid" id="skillsGrid"></div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="education" id="education">
+  <svg class="botanical-line molecule-1" viewBox="0 0 160 160" fill="none" stroke="var(--dark-accent)" stroke-width="1" opacity="0.28">
+    <circle cx="30" cy="30" r="4" fill="var(--dark-accent)"/><circle cx="120" cy="45" r="3" fill="var(--dark-accent)"/>
+    <circle cx="75" cy="90" r="4" fill="var(--dark-accent)"/><circle cx="140" cy="120" r="3" fill="var(--dark-accent)"/>
+    <circle cx="20" cy="120" r="3" fill="var(--dark-accent)"/>
+    <path d="M30 30 L75 90 M75 90 L120 45 M75 90 L140 120 M75 90 L20 120"/>
+  </svg>
+  <div class="container">
+    <p class="eyebrow reveal">Academic path</p>
+    <h2 class="section-heading reveal">Education</h2>
+    <div class="section-rule reveal"></div>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-name" id="footName">Fahad Badsha Shamim</div>
+    <div class="foot-tag">Plant Science • Research • Biotechnology</div>
+    <div class="foot-links" id="footLinks"></div>
+    <div class="foot-copy" id="footCopy">© 2026 Fahad Badsha Shamim. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

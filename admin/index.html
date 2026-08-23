@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Fahad Badsha Shamim Portfolio</title>
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://raw.githubusercontent.com https://github.com; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+<!-- PASSWORD GATE (optional, casual protection only — see Settings to set/remove) -->
+<div class="setup-screen" id="passwordScreen" style="display:none;">
+  <div class="setup-card">
+    <h1 id="passwordScreenTitle">🔒 Admin access</h1>
+    <p id="passwordScreenText">Enter your dashboard password. The session auto-locks after inactivity.</p>
+    <form id="passwordForm">
+      <div class="field"><label>Password</label><input type="password" id="passwordInput" autocomplete="current-password" required autofocus></div>
+      <div class="field" id="firstPasswordConfirmWrap" style="display:none;"><label>Confirm new password</label><input type="password" id="firstPasswordConfirm" autocomplete="new-password"></div>
+      <div class="field" id="passwordError" style="color:#B3413B;font-size:.82rem;display:none;">Incorrect password. Try again.</div>
+      <button type="submit" class="btn btn-green" style="width:100%;justify-content:center;" id="passwordSubmit">Unlock</button>
+    </form>
+  </div>
+</div>
+
+<!-- SETUP SCREEN (shown until GitHub connection is configured) -->
+<div class="setup-screen" id="setupScreen" style="display:none;">
+  <div class="setup-card">
+    <h1>🌱 Connect your GitHub repository</h1>
+    <p>Your dashboard saves changes by committing directly to your GitHub repo, which GitHub Pages then republishes automatically. Enter your repo details and a personal access token below. This is stored only in this browser — never in your site's code.</p>
+    <form id="setupForm">
+      <div class="field">
+        <label>GitHub username / organization</label>
+        <input type="text" id="setupOwner" placeholder="fahad485" required>
+      </div>
+      <div class="field">
+        <label>Repository name</label>
+        <input type="text" id="setupRepo" placeholder="fahadportfolio" required>
+      </div>
+      <div class="field">
+        <label>Branch <span class="hint">(usually "main")</span></label>
+        <input type="text" id="setupBranch" placeholder="main" value="main" required>
+      </div>
+      <div class="field">
+        <label>Personal Access Token <span class="hint">(fine-grained, Contents: read & write)</span></label>
+        <input type="password" id="setupToken" placeholder="github_pat_..." required>
+      </div>
+      <button type="submit" class="btn btn-green" style="width:100%;justify-content:center;">Connect</button>
+    </form>
+    <div class="setup-note">
+      <strong>How to create a token:</strong> GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → New token. Set repository access to only this repo, and grant "Contents" permission: Read and write.
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD SHELL -->
+<div class="admin-shell" id="adminShell" style="display:none;">
+  <aside class="sidebar">
+    <div class="sidebar-brand"><span class="dot"></span> Portfolio Admin</div>
+    <nav>
+      <button data-view="overview" class="nav-btn active">📊 Dashboard</button>
+      <div class="sidebar-group-label">Content</div>
+      <button data-view="home" class="nav-btn">🏠 Home</button>
+      <button data-view="header" class="nav-btn">🧭 Header & Navigation</button>
+      <button data-view="about" class="nav-btn">👤 About</button>
+      <button data-view="research" class="nav-btn">🔬 Research</button>
+      <button data-view="skills" class="nav-btn">🧬 Skills</button>
+      <button data-view="education" class="nav-btn">🎓 Education</button>
+      <button data-view="sections" class="nav-btn">🧩 Optional Sections</button>
+      <div class="sidebar-group-label">Media</div>
+      <button data-view="media" class="nav-btn">🖼️ Media Manager</button>
+      <div class="sidebar-group-label">Design</div>
+      <button data-view="appearance" class="nav-btn">🎨 Appearance</button>
+      <div class="sidebar-group-label">Settings</div>
+      <button data-view="settings" class="nav-btn">⚙️ General &amp; GitHub</button>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="../index.html" target="_blank">View live site ↗</a>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <!-- OVERVIEW -->
+    <section class="view active" id="view-overview">
+      <div class="view-header">
+        <div><h1>Overview</h1><p>A quick snapshot of your portfolio content.</p></div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="label">Research Projects</div><div class="num" id="statResearch">–</div></div>
+        <div class="stat-card"><div class="label">Skills</div><div class="num" id="statSkills">–</div></div>
+        <div class="stat-card"><div class="label">Education Entries</div><div class="num" id="statEducation">–</div></div>
+        <div class="stat-card"><div class="label">Images</div><div class="num" id="statImages">–</div></div>
+      </div>
+      <div class="card">
+        <h2>Last updated</h2>
+        <p class="sub" id="lastUpdated">—</p>
+        <div style="margin-top:10px;">
+          <div class="quick-actions">
+            <button class="btn btn-green" data-action="quick-add-research">+ Add Research</button>
+            <button class="btn btn-outline" data-action="quick-add-skill">+ Add Skill</button>
+            <button class="btn btn-outline" data-action="quick-add-education">+ Add Education</button>
+            <button class="btn btn-outline" data-action="quick-edit-home">Edit Homepage</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOME -->
+    <section class="view" id="view-home">
+      <div class="view-header">
+        <div><h1>Home Editor</h1><p>Controls the hero section on your public site.</p></div>
+        <button class="btn btn-green" id="saveHome">Save Changes</button>
+      </div>
+      <div class="card">
+        <form id="homeForm">
+          <div class="field-row">
+            <div class="field"><label>Name</label><input type="text" id="h_name"></div>
+            <div class="field"><label>Professional title</label><input type="text" id="h_title"></div>
+          </div>
+          <div class="field"><label>Hero label <span class="hint">(small uppercase text above your name)</span></label><input type="text" id="h_label"></div>
+          <div class="field"><label>Hero tagline</label><input type="text" id="h_tagline"></div>
+          <div class="field"><label>Hero description</label><textarea id="h_desc"></textarea></div>
+          <div class="field-row">
+            <div class="field"><label>Primary button text</label><input type="text" id="h_primaryText"></div>
+            <div class="field"><label>Primary button link</label><input type="text" id="h_primaryLink"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label>Secondary button text</label><input type="text" id="h_secondaryText"></div>
+            <div class="field"><label>CV file URL</label><input type="text" id="h_cvUrl" placeholder="assets/files/cv.pdf"></div>
+          </div>
+          <div class="checkbox-row field"><input type="checkbox" id="h_showButtons"><label style="margin:0;">Show hero buttons</label></div>
+          <hr style="border:none;border-top:1px solid var(--d-border);margin:18px 0;">
+          <div class="field-row">
+            <div class="field"><label>LinkedIn URL</label><input type="text" id="h_linkedin"></div>
+            <div class="field"><label>GitHub URL</label><input type="text" id="h_github"></div>
+          </div>
+          <div class="field"><label>Email</label><input type="email" id="h_email"></div>
+          <div class="field"><label>Home portrait</label><select id="h_heroImage"><option value="">Use placeholder</option></select></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="view" id="view-about">
+      <div class="view-header">
+        <div><h1>About Editor</h1><p>Your biography and info cards.</p></div>
+        <button class="btn btn-green" id="saveAbout">Save Changes</button>
+      </div>
+      <div class="card">
+        <form id="aboutForm">
+          <div class="field"><label>Section heading</label><input type="text" id="a_heading"></div>
+          <div class="field"><label>Biography</label><textarea id="a_bio" style="min-height:140px;"></textarea></div>
+          <div class="field"><label>Formal About photo</label><select id="a_profileImage"><option value="">Use placeholder</option></select></div>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Information cards</h2>
+        <p class="sub">Shown under your biography (e.g. Field, Program, Location).</p>
+        <div id="aboutCardsList"></div>
+        <button class="btn btn-outline btn-sm" id="addAboutCard" type="button" style="margin-top:8px;">+ Add card</button>
+      </div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section class="view" id="view-research">
+      <div class="view-header">
+        <div><h1>Research Manager</h1><p>Add and manage your research projects.</p></div>
+        <button class="btn btn-green" id="addResearchBtn">+ Add Research</button>
+      </div>
+      <div class="card">
+        <table>
+          <thead><tr><th>Image</th><th>Title</th><th>Category</th><th>Year</th><th>Actions</th></tr></thead>
+          <tbody id="researchTableBody"></tbody>
+        </table>
+        <div class="empty-state" id="researchEmpty" style="display:none;">No research projects yet. Click "Add Research" to create one.</div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="view" id="view-skills">
+      <div class="view-header">
+        <div><h1>Skills Manager</h1><p>Organize skills into categories.</p></div>
+        <button class="btn btn-green" id="addSkillCatBtn">+ Add Category</button>
+      </div>
+      <div id="skillsCategoriesWrap"></div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="view" id="view-education">
+      <div class="view-header">
+        <div><h1>Education Manager</h1><p>Your academic timeline.</p></div>
+        <button class="btn btn-green" id="addEducationBtn">+ Add Education</button>
+      </div>
+      <div class="card">
+        <table>
+          <thead><tr><th>Degree</th><th>Institution</th><th>Period</th><th>Actions</th></tr></thead>
+          <tbody id="educationTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- OPTIONAL SECTIONS -->
+    <section class="view" id="view-header">
+      <div class="view-header">
+        <div><h1>Header & Navigation</h1><p>Control the name, navigation labels, visibility, and header controls from here.</p></div>
+        <button class="btn btn-green" id="saveHeader">Save Header</button>
+      </div>
+      <div class="card">
+        <h2>Brand</h2>
+        <p class="sub">This is the name/mark shown in the top-left of your public portfolio.</p>
+        <div class="field-row">
+          <div class="field"><label>Brand text</label><input type="text" id="nav_brandText" placeholder="Fahad Badsha Shamim"></div>
+          <div class="field"><label>Brand short mark (mobile / compact)</label><input type="text" id="nav_shortText" placeholder="FBS"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Navigation items</h2>
+        <p class="sub">Rename, hide, reorder, or add links to your visible portfolio sections.</p>
+        <div id="navItemsWrap"></div>
+        <button class="btn btn-outline btn-sm" id="addNavItem" type="button">+ Add navigation item</button>
+      </div>
+      <div class="card">
+        <h2>Header controls</h2>
+        <div class="checkbox-row field"><input type="checkbox" id="nav_showTheme"><label style="margin:0;">Show light/dark mode toggle</label></div>
+        <div class="field-row">
+          <div class="field"><label>CV button label</label><input type="text" id="nav_cvLabel" placeholder="CV"></div>
+          <div class="checkbox-row field"><input type="checkbox" id="nav_showCV"><label style="margin:0;">Show CV button</label></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUSTOM / OPTIONAL SECTIONS -->
+    <section class="view" id="view-sections">
+      <div class="view-header">
+        <div><h1>Section Builder</h1><p>Create completely custom sections. Add them when you need them, rename them, edit their content, reorder them, hide them, or delete them.</p></div>
+        <button class="btn btn-green" id="addCustomSectionBtn">+ Add Custom Section</button>
+      </div>
+      <div id="customSectionsWrap"></div>
+      <div class="card" style="margin-top:18px;">
+        <h2>Legacy optional sections</h2>
+        <p class="sub">These are kept for compatibility with the earlier version. You can use them or ignore them.</p>
+        <div id="optionalSectionsWrap"></div>
+      </div>
+    </section>
+
+    <!-- MEDIA -->
+    <section class="view" id="view-media">
+      <div class="view-header">
+        <div><h1>Media Manager</h1><p>Upload, replace, assign, preview, and delete images without touching GitHub manually.</p></div>
+        <label class="btn btn-green" style="cursor:pointer;">
+          + Upload Image
+          <input type="file" id="mediaUploadInput" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none;">
+        </label>
+      </div>
+      <div class="card media-help">
+        <strong>Safe image workflow</strong>
+        <span>Images are committed to your repository only after you confirm the upload. Supported: JPG, PNG, WEBP, GIF · recommended maximum 5 MB.</span>
+      </div>
+      <div class="card">
+        <div class="field-row">
+          <div class="field" style="max-width:260px;">
+            <label>Filter by category</label>
+            <select id="mediaFilter">
+              <option value="all">All</option><option value="profile">Profile</option><option value="research">Research</option><option value="education">Education</option><option value="background">Background</option><option value="other">Other</option>
+            </select>
+          </div>
+          <div class="field" style="max-width:340px;">
+            <label>Current assignments</label>
+            <div class="assignment-summary" id="mediaAssignmentSummary">Loading…</div>
+          </div>
+        </div>
+        <div class="media-grid" id="mediaGrid"></div>
+        <div class="empty-state" id="mediaEmpty" style="display:none;">No images uploaded yet.</div>
+      </div>
+    </section>
+
+    <!-- APPEARANCE -->
+    <section class="view" id="view-appearance">
+      <div class="view-header">
+        <div><h1>Appearance</h1><p>Control your site's visual design without touching code.</p></div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-outline" id="resetAppearance">Reset to Default</button>
+          <button class="btn btn-green" id="saveAppearance">Save Changes</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Color preset</h2>
+        <p class="sub">Choose a starting palette, then fine-tune below.</p>
+        <div class="preset-grid" id="presetGrid"></div>
+      </div>
+
+      <div class="card">
+        <h2>Custom colors</h2>
+        <div class="color-swatch-row" id="colorPickers"></div>
+      </div>
+
+      <div class="card">
+        <h2>Typography</h2>
+        <div class="field-row">
+          <div class="field">
+            <label>Font family</label>
+            <select id="ap_font">
+              <option>Inter</option><option>Manrope</option><option>DM Sans</option><option>Plus Jakarta Sans</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Heading weight</label>
+            <select id="ap_weight">
+              <option value="600">Medium</option><option value="700">Bold</option><option value="800">Extra Bold</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Card style</h2>
+        <div class="field-row">
+          <div class="field">
+            <label>Style</label>
+            <select id="ap_cardStyle"><option value="minimal">Minimal</option><option value="soft">Soft</option><option value="editorial">Editorial</option></select>
+          </div>
+          <div class="field">
+            <label>Corner radius (px)</label>
+            <input type="text" id="ap_radius">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Custom site background</h2>
+        <p class="sub">Use the Media Manager to upload a background image, then choose it here. The background is kept subtle so the portfolio remains readable.</p>
+        <div class="field-row">
+          <div class="field"><label>Background image</label><select id="ap_backgroundImage"><option value="">No custom background</option></select></div>
+          <div class="field"><label>Overlay opacity (0–1)</label><input type="number" id="ap_backgroundOpacity" min="0" max="1" step="0.05"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Overlay color</label><input type="color" id="ap_backgroundOverlay" value="#0A0A0B"></div>
+          <div class="field"><label>Background position</label><select id="ap_backgroundPosition"><option>center</option><option>center top</option><option>center center</option><option>center bottom</option><option>left center</option><option>right center</option></select></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Botanical effects</h2>
+        <div id="effectsWrap"></div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="view" id="view-settings">
+      <div class="view-header">
+        <div><h1>Settings</h1><p>Site metadata, social links, and your GitHub connection.</p></div>
+        <button class="btn btn-green" id="saveSettings">Save Changes</button>
+      </div>
+      <div class="card">
+        <h2>General</h2>
+        <div class="field-row">
+          <div class="field"><label>Site title</label><input type="text" id="s_title"></div>
+          <div class="field"><label>Email</label><input type="email" id="s_email"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Social</h2>
+        <div class="field-row">
+          <div class="field"><label>LinkedIn</label><input type="text" id="s_linkedin"></div>
+          <div class="field"><label>GitHub</label><input type="text" id="s_github"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Dashboard security</h2>
+        <p class="sub">GitHub Pages is static, so this password is a client-side gate rather than server-side authentication. The dashboard also uses session-only GitHub tokens, auto-lock, and inactivity timeout.</p>
+        <div class="field-row">
+          <div class="field"><label>Current password (required to change)</label><input type="password" id="p_currentPassword" autocomplete="current-password"></div>
+          <div class="field"><label>Set new password</label><input type="password" id="p_newPassword" autocomplete="new-password" placeholder="Leave blank to remove"></div>
+          <div class="field"><label>Confirm password</label><input type="password" id="p_confirmPassword" autocomplete="new-password"></div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="savePasswordBtn">Save Password</button>
+        <button type="button" class="btn btn-danger btn-sm" id="lockNowBtn">Lock dashboard now</button>
+        <button type="button" class="btn btn-outline btn-sm" id="clearSessionBtn">Clear GitHub session</button>
+      </div>
+      <div class="card">
+        <h2>GitHub connection</h2>
+        <p class="sub">Repository details are stored locally; the GitHub token is kept only in this browser session and is never written into the repository. For best security, use a fine-grained token limited to this repo, Contents: Read and write, 30-day expiry.</p>
+        <div class="field-row">
+          <div class="field"><label>Owner</label><input type="text" id="g_owner"></div>
+          <div class="field"><label>Repository</label><input type="text" id="g_repo"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Branch</label><input type="text" id="g_branch"></div>
+          <div class="field"><label>Personal Access Token <span class="hint">(hidden after connection)</span></label><input type="password" id="g_token" autocomplete="off" placeholder="Enter a new token only when connecting"></div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="testConnectionBtn">Test connection</button>
+        <button type="button" class="btn btn-danger btn-sm" id="disconnectBtn">Disconnect</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Generic Modal -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script src="../js/github-api.js"></script>
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

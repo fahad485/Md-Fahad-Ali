@@ -1,0 +1,58 @@
+{
+  "siteTitle": "Fahad Badsha Shamim",
+  "email": "",
+  "linkedin": "",
+  "github": "https://github.com/fahad485",
+  "cvUrl": "",
+  "name": "Fahad Badsha Shamim",
+  "professionalTitle": "MSc Plant Science Student",
+  "heroLabel": "PLANT SCIENCE • RESEARCH • BIOTECHNOLOGY",
+  "heroTagline": "Research-Oriented Plant Scientist",
+  "heroDescription": "Exploring plant science and research for sustainable biological and agricultural solutions.",
+  "heroImage": "assets/images/profile-fahad.jpg",
+  "primaryButtonText": "View Research",
+  "primaryButtonLink": "#research",
+  "secondaryButtonText": "Download CV",
+  "secondaryButtonLink": "",
+  "showButtons": true,
+  "lastUpdated": "",
+  "nav": {
+    "brandText": "Fahad Badsha Shamim",
+    "shortText": "FBS",
+    "showThemeToggle": true,
+    "showCV": true,
+    "cvLabel": "CV",
+    "items": [
+      {
+        "id": "home",
+        "label": "Home",
+        "visible": true,
+        "order": 0
+      },
+      {
+        "id": "about",
+        "label": "About",
+        "visible": true,
+        "order": 1
+      },
+      {
+        "id": "research",
+        "label": "Research",
+        "visible": true,
+        "order": 2
+      },
+      {
+        "id": "skills",
+        "label": "Skills",
+        "visible": true,
+        "order": 3
+      },
+      {
+        "id": "education",
+        "label": "Education",
+        "visible": true,
+        "order": 4
+      }
+    ]
+  }
+}

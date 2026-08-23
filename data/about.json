@@ -1,0 +1,11 @@
+{
+  "heading": "About Me",
+  "biography": "I am an MSc Plant Science student at the University of Bonn, Germany, developing my academic and research profile around plant science and related research areas. My interests span plant biology, physiology and biotechnology, and I am working toward research, internship and thesis opportunities in these fields.",
+  "profileImage": "assets/images/profile-fahad.jpg",
+  "cards": [
+    { "label": "FIELD", "value": "Plant Science" },
+    { "label": "CURRENT FOCUS", "value": "Plant Science / Research" },
+    { "label": "PROGRAM", "value": "MSc Plant Science" },
+    { "label": "LOCATION", "value": "Germany" }
+  ]
+}
